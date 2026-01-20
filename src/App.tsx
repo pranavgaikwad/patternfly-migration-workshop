@@ -6,7 +6,7 @@ import {
   Masthead,
   MastheadToggle,
   MastheadMain,
-  MastheadBrand,
+  MastheadLogo, MastheadBrand,
   MastheadContent,
   Toolbar,
   ToolbarContent,
@@ -46,9 +46,9 @@ export const App: React.FC = () => {
     <Toolbar isFullHeight isStatic>
       <ToolbarContent>
         <ToolbarGroup
-          variant="icon-button-group"
-          align={{ default: 'alignRight' }}
-          spacer={{ default: 'spacerNone', md: 'spacerMd' }}
+          variant="action-group-plain"
+          align={{ default: "alignEnd" }}
+          gap={{ default: "gapNone", md: "gapMd" }}
         >
           <ToolbarItem>
             <div style={{ color: '#fff', padding: '0 16px' }}>
@@ -62,7 +62,8 @@ export const App: React.FC = () => {
 
   const header = (
     <Masthead>
-      <MastheadToggle>
+      
+      <MastheadMain><MastheadToggle>
         <Button
           variant={ButtonVariant.plain}
           onClick={() => setIsSidebarOpen(!isSidebarOpen)}
@@ -71,8 +72,7 @@ export const App: React.FC = () => {
           style={{ color: '#fff' }}
         />
       </MastheadToggle>
-      <MastheadMain>
-        <MastheadBrand>
+        <MastheadBrand data-codemods><MastheadLogo data-codemods>
           <Flex alignItems={{ default: 'alignItemsCenter' }}>
             <FlexItem>
               <div style={{
@@ -96,7 +96,7 @@ export const App: React.FC = () => {
               </Title>
             </FlexItem>
           </Flex>
-        </MastheadBrand>
+        </MastheadLogo></MastheadBrand>
       </MastheadMain>
       <MastheadContent>{headerToolbar}</MastheadContent>
     </Masthead>
@@ -172,7 +172,7 @@ export const App: React.FC = () => {
   };
 
   return (
-    <Page header={header} sidebar={sidebar}>
+    <Page masthead={header} sidebar={sidebar}>
       {renderPage()}
     </Page>
   );

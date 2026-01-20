@@ -108,7 +108,36 @@ server {
 ## Technology Stack
 
 - **Frontend**: React 18 with TypeScript
-- **Design System**: PatternFly
+- **Design System**: PatternFly 6.4.0
 - **Build Tool**: Vite
 - **Testing**: Jest and React Testing Library
 - **Code Quality**: ESLint and TypeScript
+
+## PatternFly 6 Migration
+
+This application has been migrated from PatternFly 5 to PatternFly 6. Key changes include:
+
+### Breaking Changes
+- **Design Tokens**: Updated to new token system with semantic naming
+- **Component Updates**:
+  - Text → Content component
+  - Chip → Label (deprecated)
+  - Tile → Card (deprecated)
+  - Empty State refactored with new structure
+- **CSS Classes**: All classes updated from `pf-v5-*` to `pf-v6-*`
+- **Masthead**: Structure updated with new component hierarchy
+- **Button**: Icons now passed via `icon` prop instead of children
+- **Dropdown/MenuToggle**: Updated toggle pattern with ref callback
+
+### Updated Dependencies
+- `@patternfly/react-core`: 5.3.4 → 6.4.0
+- `@patternfly/react-icons`: 5.3.2 → 6.4.0
+
+### CSS Token Updates
+Custom CSS now uses PatternFly 6 semantic tokens:
+- Background colors: `--pf-t--global--background--color--*`
+- Text colors: `--pf-t--global--text--color--*`
+- Border colors: `--pf-t--global--border--color--*`
+- Spacers: `--pf-t--global--spacer--*`
+
+For more information on PatternFly 6, visit: https://www.patternfly.org/get-started/upgrade

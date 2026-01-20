@@ -27,28 +27,22 @@ export const IconButtons: React.FC<IconButtonsProps> = ({
   return (
     <div>
       <div style={{ display: 'flex', gap: '8px', marginBottom: '12px' }}>
-        <Button
+        <Button icon={<PlusCircleIcon />}
           variant="plain"
           onClick={() => handleAction('Added item', onAdd)}
           aria-label="Add"
-        >
-          <PlusCircleIcon />
-        </Button>
-        <Button
+         />
+        <Button icon={<EditIcon />}
           variant="plain"
           onClick={() => handleAction('Edited item', onEdit)}
           aria-label="Edit"
-        >
-          <EditIcon />
-        </Button>
-        <Button
+         />
+        <Button icon={<TrashIcon />}
           variant="plain"
           onClick={() => handleAction('Deleted item', onDelete)}
           isDanger
           aria-label="Delete"
-        >
-          <TrashIcon />
-        </Button>
+         />
       </div>
 
       {actionLog.length > 0 && (

@@ -38,15 +38,15 @@ export const ActionMenu: React.FC<ActionMenuProps> = ({
       <Dropdown
         isOpen={isOpen}
         onOpenChange={setIsOpen}
-        toggle={
+        toggle={(toggleRef) => (
           <MenuToggle
+            ref={toggleRef}
             variant="plain"
             isDisabled={isDisabled}
             onClick={() => setIsOpen(!isOpen)}
-          >
-            <EllipsisVIcon />
-          </MenuToggle>
-        }
+            icon={<EllipsisVIcon />}
+          />
+        )}
       >
         <DropdownList>
           <DropdownItem onClick={handleEdit}>Edit</DropdownItem>

@@ -1,13 +1,14 @@
 /* Using CSS custom properties directly for app-specific theming */
 :root {
-  --app-header-bg: var(--pf-v5-global--BackgroundColor--dark-100);
-  --app-text-color: var(--pf-v5-global--Color--100);
-  --app-text-secondary: var(--pf-v5-global--Color--200);
-  --app-border: var(--pf-v5-global--BorderWidth--sm) solid var(--pf-v5-global--BorderColor--100);
-  --app-spacing-sm: var(--pf-v5-global--spacer--sm);
-  --app-spacing-md: var(--pf-v5-global--spacer--md);
-  --app-spacing-lg: var(--pf-v5-global--spacer--lg);
-  --app-radius: var(--pf-v5-global--BorderRadius--sm);
+  /* Updated to PatternFly 6 semantic color tokens */
+  --app-header-bg: var(--pf-t--global--background--color--primary--default);
+  --app-text-color: var(--pf-t--global--text--color--regular);
+  --app-text-secondary: var(--pf-t--global--text--color--subtle);
+  --app-border: var(--pf-t--global--border--width--regular) solid var(--pf-t--global--border--color--default);
+  --app-spacing-sm: var(--pf-t--global--spacer--sm);
+  --app-spacing-md: var(--pf-t--global--spacer--md);
+  --app-spacing-lg: var(--pf-t--global--spacer--lg);
+  --app-radius: var(--pf-t--global--border--radius--small);
 }
 
 /* App-specific component styles using tokens */
