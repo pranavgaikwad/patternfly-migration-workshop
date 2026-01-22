@@ -1,32 +1,41 @@
 import React, { useState } from 'react';
-import { Chip } from '@patternfly/react-core';
+import { Label } from '@patternfly/react-core';
 
 interface StatusBadgeProps {
   status: 'active' | 'inactive' | 'pending';
-  isDisabled?: boolean;
+  disabled?: boolean;
 }
 
 export const StatusBadge: React.FC<StatusBadgeProps> = ({
   status,
-  isDisabled = false
+  disabled = false
 }) => {
   const [clickCount, setClickCount] = useState(0);
 
   const handleClick = () => {
-    if (!isDisabled) {
+    if (!disabled) {
       setClickCount(prev => prev + 1);
+    }
+  };
+
+  const getColor = () => {
+    switch(status) {
+      case 'active': return 'green';
+      case 'inactive': return 'grey';
+      case 'pending': return 'orange';
+      default: return 'grey';
     }
   };
 
   return (
     <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
-      <Chip
-        isReadOnly
-        isDisabled={isDisabled}
+      <Label
+        color={getColor()}
         onClick={handleClick}
+        isDisabled={disabled}
       >
         {status}
-      </Chip>
+      </Label>
       {clickCount > 0 && (
         <span data-testid="click-count" style={{ fontSize: '12px', color: '#666' }}>
           Clicked {clickCount}x
