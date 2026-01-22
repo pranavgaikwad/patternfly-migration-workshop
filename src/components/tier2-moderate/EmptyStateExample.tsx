@@ -1,9 +1,7 @@
 import React, { useState } from 'react';
 import {
   EmptyState,
-  EmptyStateIcon,
   EmptyStateBody,
-  EmptyStateHeader,
   Button
 } from '@patternfly/react-core';
 import { SearchIcon, CheckCircleIcon } from '@patternfly/react-icons';
@@ -25,12 +23,7 @@ export const EmptyStateExample: React.FC<EmptyStateExampleProps> = ({ onAction }
 
   if (filtersCleared) {
     return (
-      <EmptyState>
-        <EmptyStateHeader
-          titleText="Filters cleared!"
-          headingLevel="h2"
-          icon={<EmptyStateIcon icon={CheckCircleIcon} />}
-        />
+      <EmptyState  headingLevel="h2" icon={CheckCircleIcon}  titleText="Filters cleared!">
         <EmptyStateBody data-testid="success-message">
           Try searching again with updated criteria.
         </EmptyStateBody>
@@ -39,12 +32,7 @@ export const EmptyStateExample: React.FC<EmptyStateExampleProps> = ({ onAction }
   }
 
   return (
-    <EmptyState>
-      <EmptyStateHeader
-        titleText="No results found"
-        headingLevel="h2"
-        icon={<EmptyStateIcon icon={SearchIcon} />}
-      />
+    <EmptyState  headingLevel="h2" icon={SearchIcon}  titleText="No results found">
       <EmptyStateBody>
         Try adjusting your search criteria or filters.
       </EmptyStateBody>
