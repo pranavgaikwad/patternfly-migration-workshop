@@ -10,43 +10,44 @@ import { EllipsisVIcon } from '@patternfly/react-icons';
 interface ActionMenuProps {
   onEdit: () => void;
   onDelete: () => void;
-  isDisabled?: boolean;
+  disabled?: boolean;
 }
 
 export const ActionMenu: React.FC<ActionMenuProps> = ({
   onEdit,
   onDelete,
-  isDisabled = false
+  disabled = false
 }) => {
-  const [isOpen, setIsOpen] = useState(false);
+  const [open, setOpen] = useState(false);
   const [lastAction, setLastAction] = useState<string>('');
 
   const handleEdit = () => {
     setLastAction('Edit');
     onEdit();
-    setIsOpen(false);
+    setOpen(false);
   };
 
   const handleDelete = () => {
     setLastAction('Delete');
     onDelete();
-    setIsOpen(false);
+    setOpen(false);
   };
 
   return (
     <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
       <Dropdown
-        isOpen={isOpen}
-        onOpenChange={setIsOpen}
-        toggle={
+        isOpen={open}
+        onOpenChange={(isOpen) => setOpen(isOpen)}
+        toggle={(toggleRef) => (
           <MenuToggle
+            ref={toggleRef}
             variant="plain"
-            isDisabled={isDisabled}
-            onClick={() => setIsOpen(!isOpen)}
+            isDisabled={disabled}
+            onClick={() => setOpen(!open)}
           >
             <EllipsisVIcon />
           </MenuToggle>
-        }
+        )}
       >
         <DropdownList>
           <DropdownItem onClick={handleEdit}>Edit</DropdownItem>
